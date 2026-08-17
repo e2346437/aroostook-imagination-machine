@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Imagination Machine</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main id="app">
+    <header>
+      <button id="museumName" class="museum-name" aria-label="Museum staff menu">Children's Museum of Aroostook County</button>
+      <div id="statusDot" class="status-dot" title="System status"></div>
+    </header>
+
+    <section id="attract" class="screen active">
+      <div class="sparkles" aria-hidden="true">✦ ✧ ✦</div>
+      <div class="eyebrow">THE</div>
+      <h1>IMAGINATION<br/>MACHINE</h1>
+      <p class="hero-sub">Invent a creature that has never existed before.</p>
+      <button class="giant primary" data-action="start">CREATE A CREATURE</button>
+      <div class="tiny">Touch to begin</div>
+    </section>
+
+    <section id="question" class="screen">
+      <div class="progress"><div id="progressBar"></div></div>
+      <div id="questionStep" class="eyebrow"></div>
+      <h2 id="questionTitle"></h2>
+      <p id="questionHelp" class="question-help"></p>
+      <div id="choiceGrid" class="choice-grid"></div>
+      <div id="freeEntry" class="free-entry">
+        <input id="textAnswer" maxlength="120" autocomplete="off" placeholder="Type your idea..." />
+        <button id="micButton" class="round-button" title="Speak your answer">🎤</button>
+        <button id="continueButton" class="pill primary">NEXT</button>
+      </div>
+      <div id="micStatus" class="mic-status"></div>
+      <button class="back-button" data-action="back">← Back</button>
+    </section>
+
+    <section id="building" class="screen">
+      <div class="machine-orb">✦</div>
+      <h2>BUILDING YOUR CREATURE...</h2>
+      <p id="buildMessage">Mixing imagination...</p>
+      <div class="build-bar"><div></div></div>
+    </section>
+
+    <section id="reveal" class="screen">
+      <div class="reveal-layout">
+        <div class="image-wrap"><img id="creatureImage" alt="Your imaginary creature" /></div>
+        <div class="creature-card">
+          <div class="eyebrow">YOU DISCOVERED</div>
+          <h2 id="creatureName"></h2>
+          <div id="scientificName" class="scientific"></div>
+          <p id="creatureDescription"></p>
+          <p id="funFact" class="fun-fact"></p>
+          <div class="reveal-buttons">
+            <button id="speakButton" class="pill">🔊 HEAR IT</button>
+            <button class="pill primary" data-action="restart">CREATE ANOTHER</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="error" class="screen">
+      <div class="machine-orb">?</div>
+      <h2>THE MACHINE GOT CONFUSED!</h2>
+      <p id="errorText">Let's try that again.</p>
+      <button class="giant primary" data-action="restart">TRY AGAIN</button>
+    </section>
+  </main>
+
+
+  <div id="accessOverlay" class="overlay hidden">
+    <div class="admin-card access-card">
+      <div class="eyebrow">PRIVATE DEMO</div>
+      <h2>Imagination Machine</h2>
+      <p class="access-copy">Enter the demo access code to begin.</p>
+      <input id="demoAccessCode" type="password" maxlength="128" placeholder="Access code" />
+      <button id="demoAccessButton" class="pill primary">ENTER DEMO</button>
+      <div id="demoAccessError" class="admin-error"></div>
+    </div>
+  </div>
+
+  <div id="adminOverlay" class="overlay hidden">
+    <div class="admin-card">
+      <button id="closeAdmin" class="close-button">×</button>
+      <h2>Staff Controls</h2>
+      <div id="adminLogin">
+        <p>Enter the staff PIN.</p>
+        <input id="adminPin" type="password" inputmode="numeric" maxlength="12" placeholder="PIN" />
+        <button id="adminLoginButton" class="pill primary">UNLOCK</button>
+        <div id="adminError" class="admin-error"></div>
+      </div>
+      <div id="adminPanel" class="hidden">
+        <div class="admin-grid">
+          <div class="metric"><span id="todayCount">—</span><small>Creatures today</small></div>
+          <div class="metric"><span id="allCount">—</span><small>All time</small></div>
+        </div>
+        <div class="admin-row"><b>Text:</b><span id="textProvider">—</span></div>
+        <div class="admin-row"><b>Image:</b><span id="imageProvider">—</span></div>
+        <div class="admin-row"><b>Speech:</b><span id="speechProvider">—</span></div>
+        <div class="admin-actions">
+          <button id="testVoice" class="pill">TEST SPEAKERS</button>
+          <button id="resetApp" class="pill">RESET EXHIBIT</button>
+          <button id="fullscreenButton" class="pill">FULLSCREEN</button>
+        </div>
+        <p class="admin-note">Provider changes are made in the .env file and take effect when the app restarts.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Aroostook-Imagination-Machine</Name>
+  <Repository>ghcr.io/YOUR-GITHUB-USERNAME/aroostook-imagination-machine:latest</Repository>
+  <Registry>https://github.com/YOUR-GITHUB-USERNAME?tab=packages</Registry>
+  <Network>bridge</Network>
+  <WebUI>http://[IP]:[PORT:8765]/</WebUI>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support></Support>
+  <Project></Project>
+  <Overview>Touch-first AI creature creation exhibit for the Children's Museum of Aroostook County.</Overview>
+  <Category>Tools:</Category>
+  <ExtraParams>--security-opt=no-new-privileges:true --cap-drop=ALL</ExtraParams>
+  <Config Name="Web UI" Target="8765" Default="8765" Mode="tcp" Description="Imagination Machine web interface" Type="Port" Display="always" Required="true" Mask="false">8765</Config>
+  <Config Name="Application Data" Target="/app/data" Default="/mnt/user/appdata/imagination-machine" Mode="rw" Description="Anonymous usage statistics" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/imagination-machine</Config>
+  <Config Name="OpenAI API Key" Target="OPENAI_API_KEY" Default="" Mode="" Description="OpenAI API key. Stored only in Unraid container configuration." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="Text Provider" Target="TEXT_PROVIDER" Default="openai" Mode="" Description="" Type="Variable" Display="advanced" Required="true" Mask="false">openai</Config>
+  <Config Name="Image Provider" Target="IMAGE_PROVIDER" Default="openai" Mode="" Description="" Type="Variable" Display="advanced" Required="true" Mask="false">openai</Config>
+  <Config Name="Transcription Provider" Target="TRANSCRIPTION_PROVIDER" Default="openai" Mode="" Description="" Type="Variable" Display="advanced" Required="true" Mask="false">openai</Config>
+  <Config Name="Application Mode" Target="APP_MODE" Default="private_demo" Mode="" Description="development, private_demo, public_demo, or kiosk" Type="Variable" Display="always" Required="true" Mask="false">private_demo</Config>
+  <Config Name="Public Demo Enabled" Target="PUBLIC_DEMO_ENABLED" Default="true" Mode="" Description="Emergency public-demo kill switch" Type="Variable" Display="always" Required="true" Mask="false">true</Config>
+  <Config Name="Demo Access Code" Target="DEMO_ACCESS_CODE" Default="" Mode="" Description="Code visitors enter before using a protected demo" Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="Demo Secret Key" Target="DEMO_SECRET_KEY" Default="" Mode="" Description="Long random secret used to sign demo session cookies" Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="Rate Limit Seconds" Target="RATE_LIMIT_SECONDS" Default="30" Mode="" Description="Minimum seconds between generations per client IP" Type="Variable" Display="always" Required="true" Mask="false">30</Config>
+  <Config Name="Daily Generation Limit" Target="DAILY_GENERATION_LIMIT" Default="25" Mode="" Description="Maximum successful creatures per UTC day" Type="Variable" Display="always" Required="true" Mask="false">25</Config>
+  <Config Name="Image Quality" Target="OPENAI_IMAGE_QUALITY" Default="low" Mode="" Description="low, medium, or high" Type="Variable" Display="always" Required="true" Mask="false">low</Config>
+  <Config Name="Trust Proxy Headers" Target="TRUST_PROXY_HEADERS" Default="false" Mode="" Description="Enable only behind a trusted proxy that sanitizes forwarded IP headers" Type="Variable" Display="advanced" Required="true" Mask="false">false</Config>
+  <Config Name="Museum Name" Target="MUSEUM_NAME" Default="Children's Museum of Aroostook County" Mode="" Description="" Type="Variable" Display="always" Required="true" Mask="false">Children's Museum of Aroostook County</Config>
+  <Config Name="Session Timeout" Target="SESSION_TIMEOUT_SECONDS" Default="90" Mode="" Description="Idle reset time in seconds" Type="Variable" Display="advanced" Required="true" Mask="false">90</Config>
+</Container>
